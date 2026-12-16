@@ -12,7 +12,6 @@ Web Development 2 (VR 113153) group project.
 Repository: https://github.com/foreverkai3/fitpulse
 
 ---
-
 ## Features
 
 - **Exercise catalog** — create, view, edit and delete exercises with muscle group, type, difficulty, description and a photo.
