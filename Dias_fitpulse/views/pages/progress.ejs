@@ -1,0 +1,35 @@
+<div class="page-head">
+  <div>
+    <h1>My progress</h1>
+    <p class="muted">Personal records and totals, calculated by MongoDB from your workouts.</p>
+  </div>
+</div>
+
+<div class="stat-row">
+  <div class="stat"><b><%= totals.workouts %></b><span>workouts</span></div>
+  <div class="stat"><b><%= Math.round(totals.minutes / 60 * 10) / 10 %></b><span>hours trained</span></div>
+  <div class="stat"><b><%= Math.round(totals.volume).toLocaleString('en') %></b><span>kg lifted in total</span></div>
+</div>
+
+<% if (records.length) { %>
+  <h2>Personal records</h2>
+  <% const maxWeight = Math.max(...records.map((r) => r.bestWeight), 1); %>
+  <div class="records">
+    <% records.forEach((r) => { %>
+      <div class="record">
+        <div class="record-head">
+          <a href="/exercises/<%= r.exercise._id %>" class="strong-link"><%= r.exercise.name %></a>
+          <span class="record-value"><%= r.bestWeight ? r.bestWeight + ' kg' : 'bodyweight' %></span>
+        </div>
+        <div class="bar"><span style="width: <%= Math.max(2, Math.round(r.bestWeight / maxWeight * 100)) %>%"></span></div>
+        <p class="muted small">Best on <%= formatDate(r.bestDate) %> · done <%= r.timesDone %> time<%= r.timesDone === 1 ? '' : 's' %> · <%= r.totalReps %> reps in total</p>
+      </div>
+    <% }) %>
+  </div>
+<% } else { %>
+  <div class="empty">
+    <h3>No records yet</h3>
+    <p>Log a workout and your personal records will appear here.</p>
+    <a href="/workouts/new" class="btn btn-primary">+ Log a workout</a>
+  </div>
+<% } %>

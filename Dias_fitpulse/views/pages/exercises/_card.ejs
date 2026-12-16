@@ -1,0 +1,17 @@
+<a class="card card-link exercise-card" href="/exercises/<%= ex._id %>">
+  <div class="thumb thumb-<%= ex.muscleGroup.replace(' ', '-') %>">
+    <% if (ex.image) { %>
+      <img src="<%= ex.image %>" alt="<%= ex.name %>" loading="lazy">
+    <% } else { %>
+      <span><%= ex.name.charAt(0) %></span>
+    <% } %>
+  </div>
+  <div class="card-body">
+    <h3><%= ex.name %></h3>
+    <div class="tags">
+      <span class="tag"><%= ex.muscleGroup %></span>
+      <span class="tag tag-soft"><%= ex.type %></span>
+      <span class="tag tag-<%= ex.difficulty %>"><%= ex.difficulty %></span>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,76 @@
+<%
+  const action = isEdit ? `/exercises/${exercise._id}?_method=PUT` : '/exercises';
+  const val = (field) => (exercise[field] !== undefined && exercise[field] !== null ? exercise[field] : '');
+%>
+<p class="breadcrumbs"><a href="/exercises">Exercises</a> / <%= isEdit ? 'Edit' : 'New' %></p>
+<h1><%= isEdit ? 'Edit exercise' : 'Add a new exercise' %></h1>
+
+<% if (Object.keys(errors).length) { %>
+  <div class="form-alert">Please fix the highlighted fields.</div>
+<% } %>
+
+<%# enctype multipart/form-data is needed for the file upload (multer reads it) %>
+<form class="form card" action="<%= action %>" method="POST" enctype="multipart/form-data" novalidate>
+  <div class="field <%= errors.name ? 'has-error' : '' %>">
+    <label for="name">Name *</label>
+    <input id="name" name="name" value="<%= val('name') %>" maxlength="60" required>
+    <%- include('../../partials/fieldError', { message: errors.name }) %>
+  </div>
+
+  <div class="field-row">
+    <div class="field <%= errors.muscleGroup ? 'has-error' : '' %>">
+      <label for="muscleGroup">Muscle group *</label>
+      <select id="muscleGroup" name="muscleGroup" required>
+        <option value="">Choose…</option>
+        <% muscleGroups.forEach((m) => { %>
+          <option value="<%= m %>" <%= val('muscleGroup') === m ? 'selected' : '' %>><%= m %></option>
+        <% }) %>
+      </select>
+      <%- include('../../partials/fieldError', { message: errors.muscleGroup }) %>
+    </div>
+
+    <div class="field <%= errors.type ? 'has-error' : '' %>">
+      <label for="type">Type *</label>
+      <select id="type" name="type" required>
+        <option value="">Choose…</option>
+        <% types.forEach((t) => { %>
+          <option value="<%= t %>" <%= val('type') === t ? 'selected' : '' %>><%= t %></option>
+        <% }) %>
+      </select>
+      <%- include('../../partials/fieldError', { message: errors.type }) %>
+    </div>
+
+    <div class="field <%= errors.difficulty ? 'has-error' : '' %>">
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty" name="difficulty">
+        <% difficulties.forEach((d) => { %>
+          <option value="<%= d %>" <%= val('difficulty') === d ? 'selected' : '' %>><%= d %></option>
+        <% }) %>
+      </select>
+      <%- include('../../partials/fieldError', { message: errors.difficulty }) %>
+    </div>
+  </div>
+
+  <div class="field <%= errors.description ? 'has-error' : '' %>">
+    <label for="description">Description <span class="muted small">(how to do it, max 1000 characters)</span></label>
+    <textarea id="description" name="description" rows="5" maxlength="1000" data-counter><%= val('description') %></textarea>
+    <%- include('../../partials/fieldError', { message: errors.description }) %>
+  </div>
+
+  <div class="field <%= errors.image ? 'has-error' : '' %>">
+    <label for="image">Photo <span class="muted small">(JPG, PNG, WEBP or GIF, up to 2 MB)</span></label>
+    <% if (val('image')) { %>
+      <div class="current-image">
+        <img src="<%= val('image') %>" alt="Current photo">
+        <label class="checkbox"><input type="checkbox" name="removeImage"> Remove current photo</label>
+      </div>
+    <% } %>
+    <input id="image" name="image" type="file" accept="image/*">
+    <%- include('../../partials/fieldError', { message: errors.image }) %>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary"><%= isEdit ? 'Save changes' : 'Add exercise' %></button>
+    <a href="<%= isEdit ? `/exercises/${exercise._id}` : '/exercises' %>" class="btn btn-ghost">Cancel</a>
+  </div>
+</form>

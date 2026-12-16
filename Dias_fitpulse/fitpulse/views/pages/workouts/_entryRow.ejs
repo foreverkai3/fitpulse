@@ -1,0 +1,18 @@
+<%
+  const v = (f) => (row[f] !== undefined && row[f] !== null ? row[f] : '');
+  const selectedId = row.exercise ? String(row.exercise._id || row.exercise) : '';
+  const errs = ['exercise', 'sets', 'reps', 'weightKg'].map((f) => rowError(i, f)).filter(Boolean);
+%>
+<div class="entry-row <%= errs.length ? 'has-error' : '' %>" data-entry-row>
+  <select name="entries[<%= i %>][exercise]" aria-label="Exercise">
+    <option value="">Choose exercise…</option>
+    <% exercises.forEach((ex) => { %>
+      <option value="<%= ex._id %>" <%= String(ex._id) === selectedId ? 'selected' : '' %>><%= ex.name %> (<%= ex.muscleGroup %>)</option>
+    <% }) %>
+  </select>
+  <input type="number" name="entries[<%= i %>][sets]" value="<%= v('sets') %>" min="1" max="20" placeholder="Sets" aria-label="Sets">
+  <input type="number" name="entries[<%= i %>][reps]" value="<%= v('reps') %>" min="1" max="100" placeholder="Reps" aria-label="Reps">
+  <input type="number" name="entries[<%= i %>][weightKg]" value="<%= v('weightKg') %>" min="0" max="500" step="0.5" placeholder="kg" aria-label="Weight in kg">
+  <button type="button" class="icon-btn" aria-label="Remove row" data-remove-entry>&times;</button>
+  <% if (errs.length) { %><p class="field-error entry-error"><%= errs.join(' · ') %></p><% } %>
+</div>

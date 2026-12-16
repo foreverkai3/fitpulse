@@ -1,0 +1,8 @@
+<div class="confirm card">
+  <h1>Delete “<%= workout.title %>”?</h1>
+  <p>The workout from <b><%= formatDate(workout.date) %></b> with <%= workout.entries.length %> exercise<%= workout.entries.length === 1 ? '' : 's' %> will be removed permanently. This cannot be undone.</p>
+  <form action="/workouts/<%= workout._id %>?_method=DELETE" method="POST" class="form-actions">
+    <button type="submit" class="btn btn-danger">Yes, delete it</button>
+    <a href="/workouts/<%= workout._id %>" class="btn btn-ghost">Cancel</a>
+  </form>
+</div>

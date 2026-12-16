@@ -1,0 +1,51 @@
+<div class="page-head">
+  <div>
+    <h1>Exercises</h1>
+    <p class="muted"><%= total %> exercise<%= total === 1 ? '' : 's' %> found</p>
+  </div>
+  <% if (currentUser) { %>
+    <div class="actions">
+      <a href="/exercises/import" class="btn btn-ghost">Import from wger</a>
+      <a href="/exercises/new" class="btn btn-primary">+ New exercise</a>
+    </div>
+  <% } %>
+</div>
+
+<%# GET form: the filters end up in the URL, so search results can be bookmarked and paginated %>
+<form class="filters" method="GET" action="/exercises">
+  <input type="search" name="q" value="<%= query.q %>" placeholder="Search by name or description" aria-label="Search">
+  <select name="muscle" aria-label="Muscle group">
+    <option value="">All muscle groups</option>
+    <% muscleGroups.forEach((m) => { %>
+      <option value="<%= m %>" <%= query.muscle === m ? 'selected' : '' %>><%= m %></option>
+    <% }) %>
+  </select>
+  <select name="type" aria-label="Type">
+    <option value="">All types</option>
+    <% types.forEach((t) => { %>
+      <option value="<%= t %>" <%= query.type === t ? 'selected' : '' %>><%= t %></option>
+    <% }) %>
+  </select>
+  <select name="sort" aria-label="Sort">
+    <% Object.entries(sorts).forEach(([key, s]) => { %>
+      <option value="<%= key %>" <%= query.sort === key ? 'selected' : '' %>><%= s.label %></option>
+    <% }) %>
+  </select>
+  <button type="submit" class="btn btn-dark">Apply</button>
+  <% if (query.q || query.muscle || query.type) { %><a href="/exercises" class="reset-link">Reset</a><% } %>
+</form>
+
+<% if (exercises.length) { %>
+  <div class="card-grid">
+    <% exercises.forEach((ex) => { %>
+      <%- include('_card', { ex }) %>
+    <% }) %>
+  </div>
+<% } else { %>
+  <div class="empty">
+    <h3>No exercises match your search</h3>
+    <p>Try another word or <a href="/exercises">reset the filters</a>.</p>
+  </div>
+<% } %>
+
+<%- include('../../partials/pagination') %>

@@ -1,0 +1,18 @@
+<%# Expects `pagination` = { page, totalPages, url(pageNumber) } %>
+<% if (pagination.totalPages > 1) { %>
+  <nav class="pagination" aria-label="Pages">
+    <% if (pagination.page > 1) { %>
+      <a href="<%= pagination.url(pagination.page - 1) %>" class="page-link">&larr; Prev</a>
+    <% } %>
+    <% for (let p = 1; p <= pagination.totalPages; p++) { %>
+      <% if (p === 1 || p === pagination.totalPages || Math.abs(p - pagination.page) <= 2) { %>
+        <a href="<%= pagination.url(p) %>" class="page-link <%= p === pagination.page ? 'current' : '' %>"><%= p %></a>
+      <% } else if (Math.abs(p - pagination.page) === 3) { %>
+        <span class="page-gap">…</span>
+      <% } %>
+    <% } %>
+    <% if (pagination.page < pagination.totalPages) { %>
+      <a href="<%= pagination.url(pagination.page + 1) %>" class="page-link">Next &rarr;</a>
+    <% } %>
+  </nav>
+<% } %>

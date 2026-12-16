@@ -1,0 +1,35 @@
+<%
+  // Marks the current section in the navigation.
+  const isActive = (prefix) => (prefix === '/' ? currentPath === '/' : currentPath.startsWith(prefix)) ? 'active' : '';
+%>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <img src="/img/logo.svg" alt="" width="28" height="28">
+      <span>Fit<b>Pulse</b></span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" data-nav>
+      <a href="/exercises" class="<%= isActive('/exercises') %>">Exercises</a>
+      <% if (currentUser) { %>
+        <a href="/workouts" class="<%= isActive('/workouts') %>">My workouts</a>
+        <a href="/progress" class="<%= isActive('/progress') %>">Progress</a>
+        <div class="nav-user">
+          <span class="user-chip" title="<%= currentUser.email %>">
+            <%= currentUser.name %><% if (currentUser.role === 'admin') { %> <em>admin</em><% } %>
+          </span>
+          <form action="/logout" method="POST">
+            <button type="submit" class="btn btn-ghost btn-sm">Log out</button>
+          </form>
+        </div>
+      <% } else { %>
+        <a href="/login" class="<%= isActive('/login') %>">Log in</a>
+        <a href="/register" class="btn btn-primary btn-sm">Sign up</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

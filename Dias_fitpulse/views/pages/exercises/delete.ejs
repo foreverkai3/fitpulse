@@ -1,0 +1,15 @@
+<div class="confirm card">
+  <h1>Delete “<%= exercise.name %>”?</h1>
+  <% if (usedIn > 0) { %>
+    <p>This exercise is used in <b><%= usedIn %> workout<%= usedIn === 1 ? '' : 's' %></b>, so it cannot be deleted. Remove it from those workouts first.</p>
+    <div class="form-actions">
+      <a href="/exercises/<%= exercise._id %>" class="btn btn-ghost">Back to exercise</a>
+    </div>
+  <% } else { %>
+    <p>This cannot be undone. The exercise and its photo will be removed permanently.</p>
+    <form action="/exercises/<%= exercise._id %>?_method=DELETE" method="POST" class="form-actions">
+      <button type="submit" class="btn btn-danger">Yes, delete it</button>
+      <a href="/exercises/<%= exercise._id %>" class="btn btn-ghost">Cancel</a>
+    </form>
+  <% } %>
+</div>

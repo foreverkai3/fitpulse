@@ -1,0 +1,45 @@
+<div class="auth card">
+  <h1>Create your account</h1>
+  <p class="muted">Track workouts and personal records for free.</p>
+
+  <% if (Object.keys(errors).length) { %><div class="form-alert">Please fix the highlighted fields.</div><% } %>
+
+  <form action="/register" method="POST" class="form" novalidate>
+    <div class="field <%= errors.name ? 'has-error' : '' %>">
+      <label for="name">Name *</label>
+      <input id="name" name="name" value="<%= values.name || '' %>" autocomplete="name" required>
+      <%- include('../../partials/fieldError', { message: errors.name }) %>
+    </div>
+    <div class="field <%= errors.email ? 'has-error' : '' %>">
+      <label for="email">Email *</label>
+      <input id="email" name="email" type="email" value="<%= values.email || '' %>" autocomplete="email" required>
+      <%- include('../../partials/fieldError', { message: errors.email }) %>
+    </div>
+    <div class="field-row">
+      <div class="field <%= errors.password ? 'has-error' : '' %>">
+        <label for="password">Password *</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="6" required>
+        <%- include('../../partials/fieldError', { message: errors.password }) %>
+      </div>
+      <div class="field <%= errors.confirmPassword ? 'has-error' : '' %>">
+        <label for="confirmPassword">Repeat password *</label>
+        <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
+        <%- include('../../partials/fieldError', { message: errors.confirmPassword }) %>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field <%= errors.heightCm ? 'has-error' : '' %>">
+        <label for="heightCm">Height, cm <span class="muted small">(optional)</span></label>
+        <input id="heightCm" name="heightCm" type="number" min="100" max="250" value="<%= values.heightCm || '' %>">
+        <%- include('../../partials/fieldError', { message: errors.heightCm }) %>
+      </div>
+      <div class="field <%= errors.weightKg ? 'has-error' : '' %>">
+        <label for="weightKg">Weight, kg <span class="muted small">(optional)</span></label>
+        <input id="weightKg" name="weightKg" type="number" min="30" max="300" value="<%= values.weightKg || '' %>">
+        <%- include('../../partials/fieldError', { message: errors.weightKg }) %>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">Create account</button>
+  </form>
+  <p class="muted small center">Already have an account? <a href="/login">Log in</a></p>
+</div>

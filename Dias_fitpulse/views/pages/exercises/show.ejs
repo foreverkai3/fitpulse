@@ -1,0 +1,39 @@
+<p class="breadcrumbs"><a href="/exercises">Exercises</a> / <%= exercise.name %></p>
+
+<article class="detail">
+  <div class="detail-media thumb thumb-<%= exercise.muscleGroup.replace(' ', '-') %>">
+    <% if (exercise.image) { %>
+      <img src="<%= exercise.image %>" alt="<%= exercise.name %>">
+    <% } else { %>
+      <span><%= exercise.name.charAt(0) %></span>
+    <% } %>
+  </div>
+
+  <div class="detail-body">
+    <h1><%= exercise.name %></h1>
+    <div class="tags">
+      <span class="tag"><%= exercise.muscleGroup %></span>
+      <span class="tag tag-soft"><%= exercise.type %></span>
+      <span class="tag tag-<%= exercise.difficulty %>"><%= exercise.difficulty %></span>
+      <% if (exercise.source === 'wger') { %><span class="tag tag-soft">from wger</span><% } %>
+    </div>
+
+    <p class="description"><%= exercise.description || 'No description yet.' %></p>
+
+    <dl class="facts">
+      <div><dt>Added by</dt><dd><%= exercise.createdBy ? exercise.createdBy.name : 'Unknown' %></dd></div>
+      <div><dt>Added on</dt><dd><%= formatDate(exercise.createdAt) %></dd></div>
+      <div><dt>Used in</dt><dd><%= usedIn %> workout<%= usedIn === 1 ? '' : 's' %></dd></div>
+    </dl>
+
+    <div class="actions">
+      <% if (currentUser) { %>
+        <a href="/workouts/new?exercise=<%= exercise._id %>" class="btn btn-primary">Log with this exercise</a>
+      <% } %>
+      <% if (canEdit) { %>
+        <a href="/exercises/<%= exercise._id %>/edit" class="btn btn-ghost">Edit</a>
+        <a href="/exercises/<%= exercise._id %>/delete" class="btn btn-danger-ghost">Delete</a>
+      <% } %>
+    </div>
+  </div>
+</article>

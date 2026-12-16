@@ -1,0 +1,45 @@
+<p class="breadcrumbs"><a href="/exercises">Exercises</a> / Import</p>
+<div class="page-head">
+  <div>
+    <h1>Import from wger</h1>
+    <p class="muted">Live data from the free <a href="https://wger.de" target="_blank" rel="noopener">wger.de</a> exercise database (loaded with Axios on the server).</p>
+  </div>
+</div>
+
+<% if (apiError) { %>
+  <div class="empty">
+    <h3>Could not load exercises</h3>
+    <p><%= apiError %></p>
+    <a href="/exercises/import" class="btn btn-ghost">Try again</a>
+  </div>
+<% } else if (!items.length) { %>
+  <div class="empty"><h3>No exercises on this page</h3></div>
+<% } else { %>
+  <div class="import-list">
+    <% items.forEach((item) => { %>
+      <div class="card import-item">
+        <div>
+          <h3><%= item.name %></h3>
+          <div class="tags">
+            <span class="tag tag-soft">wger: <%= item.category %></span>
+            <span class="tag">→ <%= item.muscleGroup %></span>
+          </div>
+          <p class="muted small"><%= item.description ? item.description.slice(0, 160) + (item.description.length > 160 ? '…' : '') : 'No description' %></p>
+        </div>
+        <% if (item.alreadyImported) { %>
+          <span class="tag tag-done">In catalog</span>
+        <% } else { %>
+          <form action="/exercises/import" method="POST">
+            <input type="hidden" name="name" value="<%= item.name %>">
+            <input type="hidden" name="description" value="<%= item.description %>">
+            <input type="hidden" name="muscleGroup" value="<%= item.muscleGroup %>">
+            <input type="hidden" name="type" value="<%= item.type %>">
+            <input type="hidden" name="page" value="<%= pagination.page %>">
+            <button type="submit" class="btn btn-primary btn-sm">Import</button>
+          </form>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+  <%- include('../../partials/pagination') %>
+<% } %>
